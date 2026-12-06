@@ -1,0 +1,6 @@
+{
+  "name": "MedVault",
+  "description": "Blockchain-assisted smart healthcare management, RBAC/TBAC EHR security, GeoCare hospital discovery, real-time clinical communication, and multilingual Gemini portal assistant.",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

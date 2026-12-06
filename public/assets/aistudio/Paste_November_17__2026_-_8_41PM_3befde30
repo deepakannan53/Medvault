@@ -1,0 +1,1563 @@
+# MASTER DEVELOPMENT PROMPT
+# MEDVAULT – BLOCKCHAIN-ASSISTED SMART HEALTHCARE MANAGEMENT & GEOCARE PLATFORM
+
+## 1. YOUR ROLE
+
+Act as a senior full-stack software architect, healthcare technology developer, cybersecurity engineer, blockchain developer, AI engineer and UI/UX designer.
+
+Design and develop a complete, functional healthcare management platform called **MedVault**.
+
+This is not a simple hospital management website. It is an integrated healthcare ecosystem connecting patients, doctors, hospitals, administrators, insurance personnel and authorized healthcare professionals.
+
+The application must combine:
+
+- Electronic Health Records (EHR)
+- Blockchain-assisted medical record integrity
+- RBAC and TBAC access control
+- Geospatial healthcare discovery (GeoCare)
+- Patient-doctor communication
+- Secure document requests and downloads
+- AI-powered portal navigation
+- Gemini-powered healthcare information chatbot
+- Appointments and patient priority management
+- Insurance and grievance management
+- Audit reporting
+- Multilingual user interface
+
+**Most important instruction:** Build the complete application with functional navigation, working backend APIs, database persistence and properly enforced permissions. Do not deliver only a landing page, dashboard mockup or static prototype.
+
+---
+
+# 2. TECHNOLOGY STACK
+
+Use the following technology stack throughout the project.
+
+| Layer | Technology |
+|---|---|
+| Frontend | React.js |
+| Frontend styling | CSS3, responsive design |
+| Backend API gateway | Node.js + Express.js |
+| Healthcare business logic | Python + FastAPI |
+| Database | SQLite |
+| ORM | SQLAlchemy |
+| Real-time communication | Socket.IO |
+| AI chatbot | Google Gemini API |
+| Geospatial maps | Leaflet |
+| Map data | OpenStreetMap |
+| Geocoding | Nominatim |
+| Routing | OSRM public routing API |
+| Blockchain | Hyperledger Fabric architecture, with a working local development implementation |
+| Record integrity | SHA-256 |
+| Authentication | JWT |
+| Password security | Argon2 or bcrypt |
+| OTP | Secure six-digit OTP |
+| File handling | Python multipart upload |
+| Data import/export | Pandas, OpenPyXL |
+| Charts | Recharts |
+| Icons | Lucide React |
+
+### API requirements
+
+Use free APIs and open-source libraries wherever possible.
+
+Preferred services:
+
+1. Google Gemini API free-tier access, subject to current usage limits.
+2. OpenStreetMap for map tiles.
+3. Nominatim for geocoding.
+4. OSRM for route calculation.
+5. Leaflet for interactive maps.
+
+Do not require paid API subscriptions for the basic application.
+
+All API keys must be stored in environment variables. Never expose Gemini API keys or private credentials in frontend source code.
+
+If a free API is unavailable, provide a functional local fallback and communicate the limitation.
+
+---
+
+# 3. SYSTEM ARCHITECTURE
+
+Implement a modular architecture.
+
+### React frontend
+Responsible for:
+- User interface.
+- Dashboard navigation.
+- Language selection.
+- Maps and geospatial visualization.
+- Chat interfaces.
+- File upload and download interfaces.
+- Forms, tables, reports and notifications.
+
+### Node.js + Express
+Responsible for:
+- API gateway.
+- Authentication integration.
+- Session validation.
+- Socket.IO communication.
+- Chat message transport.
+- Notifications.
+- Request routing.
+
+### Python + FastAPI
+Responsible for:
+- Healthcare business logic.
+- RBAC and TBAC enforcement.
+- EHR management.
+- Document permissions.
+- Blockchain operations.
+- GeoCare calculations.
+- Audit logging.
+- Appointment management.
+- AI service integration.
+- Report generation.
+
+### SQLite
+Use one persistent database named:
+
+`medvault.db`
+
+Organize database models into separate logical modules.
+
+Create automatic database initialization, schema management and demo-data seeding.
+
+Do not require MySQL, XAMPP or manual database configuration.
+
+---
+
+# 4. USER ROLES AND ACCESS CONTROL
+
+Implement a comprehensive Role-Based Access Control (RBAC) system combined with Task-Based Access Control (TBAC).
+
+## 4.1 User roles
+
+Create these roles:
+
+1. Super Administrator
+2. Hospital Administrator
+3. Doctor
+4. Patient
+5. Insurance Personnel
+6. Authorized Healthcare Personnel
+7. Emergency/AR Caller
+
+Each role must have a separate dashboard and appropriate permissions.
+
+### Super Administrator
+
+The super administrator should be able to:
+
+- Manage all hospitals and branches.
+- Create and manage hospital administrators.
+- Manage user roles and permissions.
+- Manage doctors and patients.
+- View platform-wide statistics.
+- Configure access policies.
+- Manage blockchain settings.
+- View blockchain hashes and verification details.
+- View general audit logs.
+- Download overall audit reports.
+- View individual patient audit reports.
+- Manage language translations.
+- Configure Gemini API integration.
+- Manage security settings.
+- View suspicious access attempts.
+- Manage global notifications.
+
+### Hospital Administrator
+
+Permissions:
+
+- Manage hospital information.
+- Manage branches and departments.
+- Register doctors.
+- Bulk-import patients using Excel.
+- Allocate patients to doctors.
+- Manage hospital appointments.
+- Manage document access requests.
+- Manage hospital staff.
+- Review hospital-specific reports.
+- Review patient access history within authorized scope.
+- Manage hospital-level notifications.
+
+Hospital administrators must not automatically receive unrestricted access to every patient's clinical records.
+
+### Doctor
+
+Permissions:
+
+- View assigned patients.
+- Access authorized patient medical records.
+- Upload prescriptions.
+- Upload clinical reports.
+- Add consultation notes.
+- Request additional patient documents.
+- Approve or reject patient-related document requests within authorized scope.
+- Communicate with assigned patients.
+- Schedule follow-up appointments.
+- View relevant patient history.
+- Generate authorized clinical reports.
+
+### Patient
+
+Permissions:
+
+- View personal profile.
+- View medical history.
+- Upload prescriptions, MRI, X-ray and laboratory reports.
+- Download authorized documents.
+- Request medical documents.
+- Approve or reject access requests.
+- Communicate with doctors.
+- Book appointments.
+- View appointment history.
+- Manage family access and consent.
+- View personal audit reports.
+- Manage insurance information.
+- Submit grievances.
+- Use GeoCare.
+- Use the general AI chatbot.
+- Manage emergency contacts.
+
+### Insurance Personnel
+
+Permissions:
+
+- View insurance-related information within assigned scope.
+- Review submitted claims.
+- Request supporting medical documents.
+- Review authorized claim documents.
+- Update claim status.
+- Communicate with patients regarding claims.
+- Review claim-related audit activity.
+
+Insurance personnel must not automatically access complete medical histories.
+
+### Authorized Healthcare Personnel
+
+Permissions should be granted according to their assigned duties.
+
+Examples:
+- Medical record verification.
+- Diagnostic document handling.
+- Patient coordination.
+- Healthcare administration.
+
+### Emergency/AR Caller
+
+Provide restricted emergency workflows.
+
+Permissions:
+- Initiate emergency patient identification.
+- Submit emergency access requests.
+- Record emergency details.
+- Request temporary emergency access.
+- View only the minimum information required by approved emergency policies.
+
+Implement break-glass emergency access with justification, time limits, audit recording and post-access review.
+
+---
+
+# 5. RBAC AND TBAC ENGINE
+
+This is a critical part of MedVault.
+
+Do not implement RBAC and TBAC as decorative labels.
+
+Enforce them on every protected backend API.
+
+## RBAC
+
+Determine what actions a user can perform based on their role.
+
+Example:
+
+A patient cannot modify a doctor's prescription.
+
+A doctor cannot manage platform-wide administrators.
+
+An insurance employee cannot access unrestricted clinical history.
+
+## TBAC
+
+Task-Based Access Control must determine whether a user can access information for a specific task.
+
+Examples:
+
+- A doctor can access an assigned patient's medical history for consultation.
+- An insurance employee can access a specific document for an approved claim.
+- A hospital administrator can access appointment information for hospital administration.
+- An emergency caller can receive temporary restricted access under an approved emergency workflow.
+
+Every access request must validate:
+
+1. User authentication.
+2. User role.
+3. Task assignment.
+4. Resource ownership or relationship.
+5. Consent status where applicable.
+6. Access duration.
+7. Data sensitivity.
+8. Current access policy.
+
+Implement a centralized permission engine.
+
+Never trust frontend role checks alone.
+
+The backend must enforce all permissions independently.
+
+---
+
+# 6. AUTHENTICATION AND USER ACTIVATION
+
+Implement:
+
+- Registration.
+- Secure login.
+- Password hashing.
+- JWT authentication.
+- Six-digit OTP verification.
+- OTP expiration.
+- Resend cooldown.
+- Login attempt limits.
+- Session expiration.
+- Password reset.
+- Account activation.
+- Logout and session invalidation.
+
+### Bulk patient registration
+
+Hospital administrators must be able to import patient details through Excel.
+
+Provide a downloadable Excel template with these fields in this exact order:
+
+1. Name
+2. Email
+3. Phone
+4. Date of Birth
+5. Gender
+6. Blood Group
+7. Address
+8. Emergency Contacts
+9. Hospital Code
+
+Workflow:
+
+1. Admin downloads the template.
+2. Admin enters patient information.
+3. Admin uploads the completed Excel file.
+4. System validates the records.
+5. System displays successful and failed entries.
+6. Patient profiles are created in pending-activation status.
+7. Admin selects an individual patient and clicks Activate.
+8. System sends a six-digit OTP to the patient's email.
+9. Patient verifies OTP.
+10. Patient creates a password.
+11. Patient account becomes active.
+
+Implement secure OTP handling, expiration, retry limits and resend cooldown.
+
+---
+
+# 7. ELECTRONIC HEALTH RECORDS (EHR)
+
+Create a complete EHR module.
+
+Store:
+
+- Patient demographics.
+- Medical history.
+- Allergies.
+- Existing conditions.
+- Blood group.
+- Prescriptions.
+- Consultation notes.
+- Diagnostic reports.
+- Laboratory reports.
+- MRI documents.
+- X-ray images.
+- Hospitalization history.
+- Discharge summaries.
+- Vaccination history.
+- Follow-up information.
+
+### Document management
+
+Allow authorized users to upload:
+
+- PDF
+- JPG
+- JPEG
+- PNG
+- DICOM, where supported
+
+Every document must contain:
+
+- Document ID.
+- Patient ID.
+- Hospital ID.
+- Uploaded by.
+- Document category.
+- Upload date.
+- Description.
+- Access classification.
+- Integrity verification status.
+
+Store files securely outside the public web directory.
+
+Do not expose private document paths.
+
+Implement authorized download endpoints.
+
+The system must record every upload, view, request, approval and download in the audit log.
+
+### Blockchain integrity
+
+Calculate SHA-256 hashes for uploaded documents.
+
+Store the hashes in the blockchain ledger.
+
+Only the Super Administrator should have access to the actual hash values and blockchain technical details.
+
+Other authorized users may see whether a document's integrity is verified without seeing its hash.
+
+---
+
+# 8. DOCUMENT REQUEST AND DOWNLOAD THROUGH CHATBOX
+
+This is an essential feature.
+
+Create an integrated document-request workflow inside patient-doctor communication.
+
+Example:
+
+A doctor needs the patient's previous MRI report.
+
+The doctor opens the patient conversation and selects:
+
+"Request Document"
+
+The system allows the doctor to choose:
+
+- Document category.
+- Document description.
+- Reason for request.
+- Priority.
+- Required-by date.
+
+The patient receives a notification and a chat message containing the request.
+
+The patient can:
+
+- Approve the request.
+- Reject the request.
+- Upload the requested document.
+- Select an existing authorized document.
+- Ask for clarification.
+
+Once the document is uploaded or selected:
+
+1. Validate the patient's ownership.
+2. Check the doctor's permissions.
+3. Validate task assignment.
+4. Record patient consent where required.
+5. Create the document-access grant.
+6. Notify the requesting doctor.
+7. Enable secure document download.
+
+### Download permissions
+
+A document download must be authorized by the backend.
+
+Use time-limited download permissions.
+
+Record:
+- Request ID.
+- Document ID.
+- Requesting user.
+- Patient.
+- Approving user.
+- Approval timestamp.
+- Download timestamp.
+- Expiration.
+- Reason.
+
+Provide a document request history page.
+
+Implement the same controlled workflow for insurance personnel requesting documents for a specific claim.
+
+Do not allow the chatbot or chat interface to bypass document permissions.
+
+---
+
+# 9. PATIENT-DOCTOR CHAT SYSTEM
+
+Build a real-time chat module using Socket.IO.
+
+Features:
+
+- One-to-one patient-doctor conversations.
+- Doctor-to-patient messages.
+- File attachments.
+- Document requests.
+- Appointment reminders.
+- Message timestamps.
+- Read/unread indicators.
+- Notification counters.
+- Conversation history.
+- Search conversations.
+- Secure access based on assignments and permissions.
+
+Support:
+
+- Text.
+- Images.
+- PDF attachments.
+- Document request cards.
+- Appointment notification cards.
+
+All conversations must be stored persistently.
+
+The Node.js service must validate authenticated users and conversation membership.
+
+Do not allow users to join arbitrary conversations by guessing IDs.
+
+---
+
+# 10. GEMINI AI CHATBOT
+
+Build a public AI chatbot available to all visitors and authenticated users.
+
+**Important requirement: The public chatbot must never be disabled simply because an administrator restricts access to private medical data.**
+
+The chatbot must have two separate capabilities.
+
+## A. General healthcare assistant
+
+Available to everyone.
+
+It should:
+
+- Answer general healthcare questions.
+- Explain common medical terminology.
+- Explain healthcare procedures.
+- Provide general health education.
+- Explain how MedVault works.
+- Help users understand available services.
+- Support English, Tamil and Hindi.
+- Explain how to contact hospitals.
+- Provide appropriate medical disclaimers.
+
+It must not diagnose patients or prescribe medication.
+
+For emergencies, it should direct users to appropriate emergency services.
+
+## B. AI-powered portal navigation assistant
+
+The chatbot must understand natural-language instructions and help users navigate the portal.
+
+Examples:
+
+- "Open my medical records."
+- "Show my appointments."
+- "I want to download my latest prescription."
+- "Open the GeoCare map."
+- "Show my insurance claims."
+- "I want to message my doctor."
+- "Show my pending document requests."
+- "Take me to my profile."
+
+Implement controlled navigation actions using a predefined function/action registry.
+
+The AI may request navigation actions, but the frontend must validate and execute only permitted actions.
+
+It must never bypass authentication or RBAC/TBAC restrictions.
+
+### Context-aware assistance
+
+For authenticated users, the chatbot may provide account-specific assistance only after verifying their permissions.
+
+Examples:
+
+- Patient: "Show my last appointment."
+- Doctor: "Open my assigned patients."
+- Admin: "Show pending activation requests."
+
+The AI must not receive unrestricted database access.
+
+Do not send complete medical records to Gemini unnecessarily.
+
+Use minimal contextual data and explicit authorization.
+
+### Gemini integration
+
+Use the Gemini API from the Python backend.
+
+Store the API key in:
+
+`GEMINI_API_KEY`
+
+Implement:
+- Conversation history.
+- Streaming responses where supported.
+- Error handling.
+- Rate limiting.
+- Language-aware responses.
+- Safe fallback when the API is unavailable.
+- Configurable model selection.
+
+The chatbot must remain usable for portal navigation even if Gemini is unavailable, using deterministic navigation commands as a fallback.
+
+---
+
+# 11. GEOCARE – GEOSPATIAL HEALTHCARE DISCOVERY
+
+Develop GeoCare as a major independent module.
+
+Use the BCGeo-inspired geospatial healthcare concept.
+
+### Main purpose
+
+Help users identify nearby healthcare facilities and understand their geographical accessibility.
+
+### Features
+
+1. Interactive hospital map.
+2. Browser-based geolocation with user permission.
+3. Search by city.
+4. Search by area.
+5. Search by PIN code.
+6. Search by hospital name.
+7. Search by department.
+8. Search emergency facilities.
+9. Display hospital markers.
+10. Display hospital details.
+11. Calculate distance.
+12. Display routes.
+13. Display estimated travel distance.
+14. Hospital profile pages.
+15. Department information.
+16. Contact information.
+17. Emergency service indicators.
+18. Hospital comparison.
+
+### Free geospatial services
+
+Use:
+
+- Leaflet.
+- OpenStreetMap.
+- Nominatim.
+- OSRM.
+- Haversine distance calculation.
+
+Do not claim live bed availability or doctor availability unless a verified data source is connected.
+
+### GeoCare user workflow
+
+1. User opens GeoCare.
+2. System requests location permission.
+3. User may alternatively enter a city, area or PIN code.
+4. System searches nearby hospitals.
+5. Map displays hospital markers.
+6. User selects a hospital.
+7. Hospital information appears.
+8. User selects a department.
+9. System displays route information.
+10. User can view contact details and available appointment options.
+
+Create an expandable architecture that can support hospitals across India.
+
+---
+
+# 12. BCGeo-INSPIRED PATIENT PRIORITY MANAGEMENT
+
+Implement a separate patient-priority management module.
+
+Do not confuse GeoCare hospital discovery with clinical priority calculation.
+
+The priority system should support hospital-side patient management.
+
+Use configurable parameters such as:
+
+- Clinical urgency category.
+- Arrival time.
+- Waiting time.
+- Assigned department.
+- Resource requirements.
+- Emergency classification.
+
+Provide a configurable priority score.
+
+Clearly distinguish this administrative prioritisation from clinical diagnosis or medical triage.
+
+The final clinical decision must remain with qualified healthcare professionals.
+
+Create:
+- Patient queue.
+- Department queue.
+- Priority indicator.
+- Waiting-time display.
+- Queue management dashboard.
+- Priority history.
+- Admin configuration.
+
+Keep the underlying priority formula configurable and documented.
+
+---
+
+# 13. BLOCKCHAIN SYSTEM
+
+Implement a permissioned blockchain-based medical record integrity system.
+
+The preferred architecture is Hyperledger Fabric.
+
+For the local college prototype, provide a working blockchain development implementation.
+
+If a complete Fabric network is not available on the target computer, implement a locally functioning append-only SHA-256 hash-chain ledger with a clear migration path to Hyperledger Fabric.
+
+Do not describe a simple hash chain as a fully decentralized blockchain.
+
+### Blockchain requirements
+
+Each block should contain:
+
+- Block index.
+- Previous block hash.
+- Current block hash.
+- Timestamp.
+- Transaction type.
+- Record ID.
+- Document hash.
+- Authorized actor reference.
+- Transaction metadata.
+
+### Blockchain operations
+
+- Record registration.
+- Medical document hash registration.
+- Document integrity verification.
+- Access-grant transaction recording.
+- Consent transaction recording.
+- Audit transaction anchoring.
+- Chain verification.
+
+### Admin blockchain dashboard
+
+Display:
+
+- Total blocks.
+- Latest block.
+- Block history.
+- Transaction count.
+- Integrity status.
+- Verification results.
+- Failed verification attempts.
+
+Only Super Administrators can view technical hashes.
+
+### Important privacy requirement
+
+Never store raw patient medical records, passwords, OTPs or confidential clinical documents on a public blockchain.
+
+Store only the minimum necessary integrity metadata and references.
+
+Support encryption and off-chain storage.
+
+---
+
+# 14. AUDIT MANAGEMENT
+
+Create two distinct audit modules.
+
+## A. General audit report
+
+Available to authorized administrators.
+
+Track:
+
+- User login.
+- Failed login.
+- Record creation.
+- Record updates.
+- Record viewing.
+- Document upload.
+- Document download.
+- Document requests.
+- Document approvals.
+- Appointment creation.
+- Appointment cancellation.
+- Chat activity.
+- Access-grant creation.
+- Consent changes.
+- Insurance claim activity.
+- Administrative actions.
+- Blockchain transactions.
+
+Provide filters:
+
+- Date.
+- User.
+- Role.
+- Hospital.
+- Patient.
+- Action.
+- Status.
+
+Provide downloadable CSV and Excel reports.
+
+## B. Individual patient audit report
+
+Create an independent audit report for every patient.
+
+The report must show:
+
+- Patient account activity.
+- Users who accessed the patient's information.
+- Medical document access.
+- Upload history.
+- Download history.
+- Appointment activity.
+- Clinical chat-related access events.
+- Access requests.
+- Approvals and rejections.
+- Insurance-related activity.
+- Consent changes.
+- Emergency access.
+
+Provide an individual Excel/PDF download.
+
+Audit report downloads must themselves be audited.
+
+Do not expose message contents in audit reports unless specifically authorized. Record the event and metadata instead.
+
+Audit records must not be editable through normal application interfaces.
+
+---
+
+# 15. APPOINTMENT MANAGEMENT
+
+Build a complete appointment module.
+
+Features:
+
+- Hospital selection.
+- Department selection.
+- Doctor selection.
+- Available appointment slots.
+- Appointment booking.
+- Rescheduling.
+- Cancellation.
+- Appointment status.
+- Appointment reminders.
+- Patient appointment history.
+- Doctor appointment calendar.
+- Hospital appointment dashboard.
+
+Implement duplicate-slot prevention.
+
+Enforce permissions for every appointment operation.
+
+Support notifications through the chat system.
+
+---
+
+# 16. INSURANCE AND GRIEVANCE MANAGEMENT
+
+Create an insurance module.
+
+Features:
+
+- Insurance provider management.
+- Policy information.
+- Policy number.
+- Coverage details.
+- Claim submission.
+- Claim document uploads.
+- Claim status tracking.
+- Claim approval or rejection.
+- Document requests.
+- Patient communication.
+- Claim history.
+
+Create a grievance module:
+
+- Patient submits grievance.
+- Category selection.
+- Description.
+- Supporting attachments.
+- Assigned administrator.
+- Status.
+- Resolution notes.
+- Closure date.
+- Patient notifications.
+
+Track all insurance and grievance actions in audit logs.
+
+---
+
+# 17. FAMILY ACCESS AND CONSENT MANAGEMENT
+
+Patients should be able to authorize selected family members or caregivers to access specific information.
+
+Features:
+
+- Add family member.
+- Send invitation.
+- Verify identity.
+- Select access permissions.
+- Set access duration.
+- Revoke access.
+- View access history.
+
+Consent must be granular.
+
+For example, a family member may be authorized to view appointments without receiving access to diagnostic reports.
+
+Implement consent records and audit every change.
+
+---
+
+# 18. EMERGENCY SOS AND BREAK-GLASS ACCESS
+
+Provide an emergency workflow.
+
+Features:
+
+- Emergency contact information.
+- SOS interface.
+- Emergency hospital discovery.
+- Emergency access request.
+- Emergency justification.
+- Temporary permission.
+- Time-limited access.
+- Emergency access notification.
+- Post-access administrator review.
+
+Do not automatically expose a patient's complete medical history.
+
+Use minimum-necessary access.
+
+All emergency actions must be logged.
+
+---
+
+# 19. MULTILINGUAL SYSTEM
+
+Implement three complete languages:
+
+1. English.
+2. Tamil.
+3. Hindi.
+
+Language selection must change the entire platform, not just the landing page.
+
+Translate:
+
+- Landing page.
+- Login and registration.
+- Navigation.
+- All dashboards.
+- Buttons.
+- Forms.
+- Tables.
+- Notifications.
+- Error messages.
+- Chat interface.
+- AI chatbot responses.
+- GeoCare.
+- Appointment modules.
+- Medical record labels.
+- Audit reports.
+- Document requests.
+- Settings.
+- Help pages.
+
+Use a centralized translation system.
+
+Suggested structure:
+
+`frontend/src/locales/en.json`
+
+`frontend/src/locales/ta.json`
+
+`frontend/src/locales/hi.json`
+
+Persist the selected language in the user's profile and local session.
+
+Support Unicode Tamil and Hindi fonts.
+
+If a translation is missing, fall back to English rather than displaying untranslated keys.
+
+The language selector must be accessible throughout the portal.
+
+---
+
+# 20. DASHBOARD DESIGN AND USER EXPERIENCE
+
+Create a modern, professional healthcare portal.
+
+Design direction:
+
+- Clean healthcare aesthetic.
+- Professional typography.
+- Light background.
+- Teal/blue healthcare colour palette.
+- Responsive layouts.
+- Rounded cards.
+- Consistent spacing.
+- Accessible contrast.
+- Clear status indicators.
+- Professional charts.
+- Sidebar navigation.
+- Notification centre.
+- Search.
+- Profile settings.
+
+### Landing page
+
+Include:
+
+- MedVault branding.
+- Main introduction.
+- Platform overview.
+- Features.
+- GeoCare introduction.
+- Blockchain security explanation.
+- User login.
+- Registration.
+- Language selection.
+- Public AI chatbot.
+- Footer and contact information.
+
+### Dashboard layout
+
+Use a role-specific sidebar.
+
+Every menu item must navigate to a working page.
+
+Never create menu items that lead to empty pages.
+
+If a feature is not implemented yet, clearly mark it as unavailable rather than presenting a broken or blank screen.
+
+Provide loading states, empty states, validation messages and error handling.
+
+The interface must work on desktop, tablet and mobile.
+
+---
+
+# 21. DATABASE DESIGN
+
+Create a normalized SQLite database.
+
+Design appropriate tables for:
+
+- users
+- roles
+- permissions
+- role_permissions
+- task_assignments
+- hospitals
+- hospital_branches
+- departments
+- doctors
+- patients
+- doctor_patient_assignments
+- family_members
+- consent_records
+- medical_records
+- medical_documents
+- document_requests
+- document_access_grants
+- appointments
+- appointment_slots
+- conversations
+- conversation_members
+- messages
+- notifications
+- insurance_providers
+- insurance_policies
+- insurance_claims
+- grievances
+- emergency_access
+- blockchain_blocks
+- blockchain_transactions
+- audit_logs
+- otp_verifications
+- user_sessions
+- translations
+- chatbot_sessions
+- priority_queue
+
+Use foreign keys and appropriate indexes.
+
+Implement database migrations or versioned schema upgrades.
+
+Avoid storing sensitive medical data unnecessarily.
+
+Store uploaded files outside the public frontend directory.
+
+Use transactions for important operations.
+
+Provide a database backup and restore procedure.
+
+---
+
+# 22. INDIAN HEALTHCARE PRIVACY AND COMPLIANCE
+
+Design the application with reference to applicable Indian requirements, including:
+
+- Digital Personal Data Protection Act, 2023 and applicable rules.
+- Information Technology Act, 2000 and applicable rules.
+- ABDM Health Data Management Policy and applicable ABDM standards.
+- Relevant electronic health record standards.
+- CERT-In directions where applicable.
+- Applicable medical confidentiality and professional obligations.
+
+Implement:
+
+- Informed consent.
+- Purpose limitation.
+- Data minimisation.
+- Access controls.
+- Data access history.
+- Data correction workflows.
+- Data retention configuration.
+- Secure authentication.
+- Data encryption.
+- Privacy notices.
+- Data export and deletion request workflows where legally applicable.
+
+Do not claim legal certification or ABDM integration unless actually implemented and verified.
+
+---
+
+# 23. DEMONSTRATION DATA
+
+Create a fictional demonstration environment.
+
+Include:
+
+- 3 hospitals.
+- 5 doctors.
+- 3 patients.
+- 1 super administrator.
+- 1 hospital administrator.
+- 1 insurance user.
+- 1 authorized healthcare personnel account.
+
+Allocate the three patients to the appropriate doctors.
+
+Add fictional:
+
+- Departments.
+- Appointments.
+- Prescriptions.
+- Medical reports.
+- Hospital locations.
+- Insurance claims.
+- Audit entries.
+- Chat conversations.
+
+Clearly label all demonstration data as fictional.
+
+Do not use real patient information.
+
+Provide documented demo credentials.
+
+Do not hardcode production passwords.
+
+---
+
+# 24. PROJECT DIRECTORY STRUCTURE
+
+Organize the application into a maintainable structure.
+
+Suggested layout:
+
+medvault/
+│
+├── frontend/
+│   ├── public/
+│   ├── src/
+│   │   ├── assets/
+│   │   ├── components/
+│   │   ├── layouts/
+│   │   ├── pages/
+│   │   ├── dashboards/
+│   │   ├── modules/
+│   │   ├── services/
+│   │   ├── hooks/
+│   │   ├── contexts/
+│   │   ├── locales/
+│   │   ├── routes/
+│   │   └── utils/
+│   └── package.json
+│
+├── node-service/
+│   ├── src/
+│   │   ├── routes/
+│   │   ├── middleware/
+│   │   ├── sockets/
+│   │   ├── services/
+│   │   └── config/
+│   └── package.json
+│
+├── backend/
+│   ├── app/
+│   │   ├── auth/
+│   │   ├── users/
+│   │   ├── hospitals/
+│   │   ├── patients/
+│   │   ├── doctors/
+│   │   ├── ehr/
+│   │   ├── documents/
+│   │   ├── access_control/
+│   │   ├── blockchain/
+│   │   ├── geocare/
+│   │   ├── appointments/
+│   │   ├── audit/
+│   │   ├── insurance/
+│   │   ├── chatbot/
+│   │   ├── emergency/
+│   │   └── reports/
+│   └── requirements.txt
+│
+├── database/
+│   ├── medvault.db
+│   ├── migrations/
+│   └── backups/
+│
+├── blockchain/
+│   ├── contracts/
+│   ├── network/
+│   └── documentation/
+│
+├── uploads/
+│
+├── tests/
+│
+├── docs/
+│
+├── .env.example
+├── run_medvault.bat
+└── README.md
+
+The structure may be adapted where technically necessary, but maintain clear separation between frontend, Node.js, Python, database and blockchain responsibilities.
+
+---
+
+# 25. WINDOWS AUTOMATIC SETUP
+
+Create a Windows launcher named:
+
+`run_medvault.bat`
+
+It must:
+
+1. Check Python installation.
+2. Check Node.js installation.
+3. Create Python virtual environment.
+4. Install Python dependencies.
+5. Install Node dependencies.
+6. Resolve compatible React package versions.
+7. Initialize SQLite automatically.
+8. Create database tables.
+9. Insert demonstration data.
+10. Create upload directories.
+11. Validate required environment settings.
+12. Start FastAPI.
+13. Start Node.js.
+14. Start React.
+15. Display application URLs.
+
+No MySQL dependency.
+
+No manual SQL import.
+
+No requirement to use command-line commands for normal startup.
+
+Provide separate terminal windows for each service.
+
+Provide readable error messages if a service fails.
+
+---
+
+# 26. SECURITY REQUIREMENTS
+
+Implement:
+
+- Secure password hashing.
+- JWT validation.
+- OTP expiration.
+- Rate limiting.
+- Login attempt restrictions.
+- Backend RBAC.
+- Backend TBAC.
+- File upload validation.
+- File size restrictions.
+- Private file storage.
+- Secure document download.
+- API input validation.
+- SQL injection prevention.
+- XSS protection.
+- CORS configuration.
+- Secure environment variables.
+- Audit logging.
+- Session expiration.
+- Consent validation.
+- Emergency access restrictions.
+- Gemini API key protection.
+
+Do not expose sensitive information in browser console logs.
+
+Do not trust frontend permissions.
+
+Do not permit the AI assistant to perform unauthorized database operations.
+
+---
+
+# 27. TESTING AND QUALITY ASSURANCE
+
+Create automated tests for all major modules.
+
+### Authentication tests
+- Valid login.
+- Invalid login.
+- OTP verification.
+- Expired OTP.
+- Account activation.
+
+### RBAC/TBAC tests
+- Patient accessing own records.
+- Patient attempting to access another patient's records.
+- Doctor accessing assigned patient.
+- Doctor accessing unassigned patient.
+- Insurance employee accessing an unauthorized document.
+- Hospital admin accessing restricted clinical data.
+- Emergency temporary access.
+- Expired task access.
+
+### Document tests
+- Upload.
+- Download.
+- Request.
+- Approval.
+- Rejection.
+- Expired access.
+- Unauthorized download.
+- SHA-256 verification.
+
+### Blockchain tests
+- Block creation.
+- Hash verification.
+- Previous-hash validation.
+- Tamper detection.
+
+### GeoCare tests
+- Hospital search.
+- Distance calculation.
+- Geocoding failure fallback.
+- Map marker display.
+
+### Chat tests
+- Authorized conversation access.
+- Unauthorized conversation access.
+- Persistent messages.
+- Document request workflow.
+
+### AI tests
+- Public chatbot availability.
+- Portal navigation.
+- Language switching.
+- Permission enforcement.
+- Gemini API failure fallback.
+
+### UI tests
+- All navigation routes.
+- All role dashboards.
+- All forms.
+- All language translations.
+- Responsive layouts.
+- No blank pages.
+
+---
+
+# 28. IMPLEMENTATION RULES – VERY IMPORTANT
+
+Follow these rules throughout development.
+
+1. Build a complete application, not just a landing page.
+2. Do not generate static dashboards with fake buttons.
+3. Every visible menu item must have a functional destination.
+4. Every form must have backend validation.
+5. Every database operation must persist data.
+6. Every sensitive API must enforce RBAC and TBAC.
+7. All chat messages must persist.
+8. Document requests must use a real approval workflow.
+9. Document downloads must be permission-checked.
+10. The public chatbot must remain available even when private-data access is restricted.
+11. The AI chatbot must never bypass security.
+12. Language switching must translate the entire portal.
+13. Blockchain verification must actually detect modified records.
+14. Geospatial search must use real geospatial APIs or a clearly labelled fallback.
+15. Never expose private medical files publicly.
+16. Do not fabricate live hospital availability.
+17. Do not claim production blockchain decentralisation if only a local hash chain is implemented.
+18. Do not silently remove any requested module.
+19. Do not replace existing completed features without preserving their functionality.
+20. Fix dependency conflicts at the package-version level rather than using npm force-install options.
+21. Use modular and reusable code.
+22. Add meaningful error messages and loading indicators.
+23. Test every major workflow before declaring completion.
+
+---
+
+# 29. DEVELOPMENT PHASES
+
+Develop in the following sequence.
+
+### Phase 1 – Core foundation
+- Project setup.
+- React frontend.
+- Node.js service.
+- Python FastAPI.
+- SQLite database.
+- Authentication.
+- OTP.
+- RBAC and TBAC.
+
+### Phase 2 – User management
+- All seven user roles.
+- Role-specific dashboards.
+- Hospital and department management.
+- Doctor and patient management.
+- Bulk Excel patient registration.
+
+### Phase 3 – EHR and document security
+- Medical records.
+- Uploads.
+- Secure downloads.
+- Document requests.
+- Approval workflow.
+- Consent management.
+
+### Phase 4 – Blockchain
+- Hash generation.
+- Blockchain ledger.
+- Record registration.
+- Verification.
+- Admin blockchain dashboard.
+
+### Phase 5 – Communication
+- Persistent patient-doctor chat.
+- Socket.IO.
+- Notifications.
+- Document request cards.
+- Secure attachments.
+
+### Phase 6 – GeoCare and priority management
+- Hospital discovery.
+- Maps.
+- Geolocation.
+- Routing.
+- Department search.
+- Priority queue.
+
+### Phase 7 – Gemini AI
+- Public chatbot.
+- Portal navigation assistant.
+- Controlled actions.
+- Multilingual responses.
+- API fallback.
+
+### Phase 8 – Additional modules
+- Appointments.
+- Insurance.
+- Grievances.
+- Family consent.
+- Emergency access.
+- Audit reports.
+
+### Phase 9 – Multilingual completion
+- English.
+- Tamil.
+- Hindi.
+- Complete translation testing.
+
+### Phase 10 – Final integration
+- Security testing.
+- Functional testing.
+- UI testing.
+- Database validation.
+- Documentation.
+- Windows BAT launcher.
+
+---
+
+# 30. FINAL ACCEPTANCE CRITERIA
+
+The project is complete only when all of the following conditions are satisfied.
+
+- All seven user roles can log in and access their respective dashboards.
+- RBAC and TBAC work at the backend.
+- Patients can access their own authorized medical records.
+- Doctors can access assigned patients.
+- Patients and doctors can communicate.
+- Doctors can request documents through chat.
+- Patients can approve or reject document requests.
+- Authorized users can download documents.
+- Document downloads are audited.
+- Blockchain integrity verification works.
+- Only administrators can inspect technical blockchain hashes.
+- GeoCare displays hospitals on an interactive map.
+- Distance and route information work.
+- Appointment management works.
+- Patient prioritisation works.
+- Insurance and grievance workflows work.
+- General and individual audit reports can be downloaded.
+- Bulk patient import and OTP activation work.
+- Family consent works.
+- Emergency access is restricted and audited.
+- Gemini chatbot works when configured.
+- Public chatbot access remains available.
+- AI navigation works through controlled actions.
+- English, Tamil and Hindi change the entire portal.
+- All navigation links work.
+- No dashboard displays a blank page.
+- Data persists after restarting the application.
+- The Windows launcher starts all required services.
+- The README contains complete setup instructions.
+
+---
+
+# 31. REQUIRED DELIVERABLES
+
+Deliver:
+
+1. Complete React frontend source code.
+2. Complete Node.js source code.
+3. Complete Python FastAPI source code.
+4. SQLite database initialization and migration scripts.
+5. Blockchain implementation.
+6. Gemini chatbot integration.
+7. Geospatial integration.
+8. Environment variable template.
+9. Automated tests.
+10. Windows BAT launcher.
+11. Complete installation guide.
+12. API documentation.
+13. Database schema documentation.
+14. RBAC/TBAC permission matrix.
+15. Blockchain architecture documentation.
+16. User manual for all roles.
+17. Final project architecture diagram.
+
+Provide the complete source code in a properly organized project directory.
+
+Do not stop after producing the frontend.
+
+Do not declare the project complete until the major workflows have been implemented and tested.
+
+**Start by analysing the architecture, designing the database and defining the RBAC/TBAC permission matrix. Then build the backend and frontend in phases, integrating and testing each module before proceeding to the next phase. Preserve all completed work throughout development.**
